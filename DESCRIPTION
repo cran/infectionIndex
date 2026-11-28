@@ -1,0 +1,38 @@
+Package: infectionIndex
+Type: Package
+Title: Disease Infection Intensity and Progress Analysis Tools
+Version: 0.1.0
+Authors@R: c(person("Carlos Augusto", "Dórea Bragança", email =
+        "cbraganca@ufrb.edu.br", role = c("aut", "cre"), comment =
+        "Universidade Federal do Recôncavo da Bahia (UFRB)"),
+        person("Malena Andrade", "Nogueira", email =
+        "a.malenanogueira@hotmail.com", role = "aut", comment =
+        "Universidade Federal do Recôncavo da Bahia (UFRB)"))
+Description: Analyzes plant disease intensity and its progression over
+        time using the infection intensity index proposed by
+        Czermainski (1999) <doi:10.1590/S0100-204X1999000900004> and
+        the disease index associated with McKinney (1923)
+        <https://babel.hathitrust.org/cgi/pt?id=uc1.b3610175>. Provides
+        generalized estimating equation (GEE) models, area under the
+        disease progress curve (AUDPC), area under the disease progress
+        stairs (AUDPS), outlier detection, sensitivity analysis,
+        estimated marginal means, temporal trend analysis, and
+        graphical visualization.
+Depends: R (>= 4.1)
+Imports: readxl, dplyr, tidyr, tidyselect, ggplot2, geepack, emmeans,
+        readr, stats, utils
+Suggests: testthat (>= 3.0.0), openxlsx, knitr, rmarkdown
+License: GPL-3
+Encoding: UTF-8
+VignetteBuilder: knitr
+NeedsCompilation: no
+Packaged: 2026-11-06 01:50:59 UTC; cadbr
+Author: Carlos Augusto Dórea Bragança [aut, cre] (Universidade Federal do
+    Recôncavo da Bahia (UFRB)),
+  Malena Andrade Nogueira [aut] (Universidade Federal do Recôncavo da
+    Bahia (UFRB))
+Maintainer: Carlos Augusto Dórea Bragança <cbraganca@ufrb.edu.br>
+Config/roxygen2/version: 8.1.1
+RoxygenNote: 8.1.1
+Repository: CRAN
+Date/Publication: 2026-11-28 15:00:13 UTC

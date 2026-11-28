@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<meta name="author" content="Carlos Augusto Dórea Bragança, Universidade Federal do Recôncavo da Bahia (UFRB)" />
+<meta name="author" content="Malena Andrade Nogueira, Universidade Federal do Recôncavo da Bahia (UFRB)" />
+
+<meta name="date" content="2026-11-05" />
+
+<title>infectionIndex: Disease Infection Intensity and Progress Analysis Tools</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+</style>
+
+
+
+<style type="text/css">
+code {
+white-space: pre;
+}
+.sourceCode {
+overflow: visible;
+}
+</style>
+<style type="text/css" data-origin="pandoc">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+<script>
+// apply pandoc div.sourceCode style to pre.sourceCode instead
+(function() {
+  var sheets = document.styleSheets;
+  for (var i = 0; i < sheets.length; i++) {
+    if (sheets[i].ownerNode.dataset["origin"] !== "pandoc") continue;
+    try { var rules = sheets[i].cssRules; } catch (e) { continue; }
+    var j = 0;
+    while (j < rules.length) {
+      var rule = rules[j];
+      // check if there is a div.sourceCode rule
+      if (rule.type !== rule.STYLE_RULE || rule.selectorText !== "div.sourceCode") {
+        j++;
+        continue;
+      }
+      var style = rule.style.cssText;
+      // check if color or background-color is set
+      if (rule.style.color === '' && rule.style.backgroundColor === '') {
+        j++;
+        continue;
+      }
+      // replace div.sourceCode by a pre.sourceCode rule
+      sheets[i].deleteRule(j);
+      sheets[i].insertRule('pre.sourceCode{' + style + '}', j);
+    }
+  }
+})();
+</script>
+
+
+
+
+<style type="text/css">body {
+background-color: #fff;
+margin: 1em auto;
+max-width: 700px;
+overflow: visible;
+padding-left: 2em;
+padding-right: 2em;
+font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 14px;
+line-height: 1.35;
+}
+#TOC {
+clear: both;
+margin: 0 0 10px 10px;
+padding: 4px;
+width: 400px;
+border: 1px solid #CCCCCC;
+border-radius: 5px;
+background-color: #f6f6f6;
+font-size: 13px;
+line-height: 1.3;
+}
+#TOC .toctitle {
+font-weight: bold;
+font-size: 15px;
+margin-left: 5px;
+}
+#TOC ul {
+padding-left: 40px;
+margin-left: -1.5em;
+margin-top: 5px;
+margin-bottom: 5px;
+}
+#TOC ul ul {
+margin-left: -2em;
+}
+#TOC li {
+line-height: 16px;
+}
+table {
+margin: 1em auto;
+border-width: 1px;
+border-color: #DDDDDD;
+border-style: outset;
+border-collapse: collapse;
+}
+table th {
+border-width: 2px;
+padding: 5px;
+border-style: inset;
+}
+table td {
+border-width: 1px;
+border-style: inset;
+line-height: 18px;
+padding: 5px 5px;
+}
+table, table th, table td {
+border-left-style: none;
+border-right-style: none;
+}
+table thead, table tr.even {
+background-color: #f7f7f7;
+}
+p {
+margin: 0.5em 0;
+}
+blockquote {
+background-color: #f6f6f6;
+padding: 0.25em 0.75em;
+}
+hr {
+border-style: solid;
+border: none;
+border-top: 1px solid #777;
+margin: 28px 0;
+}
+dl {
+margin-left: 0;
+}
+dl dd {
+margin-bottom: 13px;
+margin-left: 13px;
+}
+dl dt {
+font-weight: bold;
+}
+ul {
+margin-top: 0;
+}
+ul li {
+list-style: circle outside;
+}
+ul ul {
+margin-bottom: 0;
+}
+pre, code {
+background-color: #f7f7f7;
+border-radius: 3px;
+color: #333;
+white-space: pre-wrap; 
+}
+pre {
+border-radius: 3px;
+margin: 5px 0px 10px 0px;
+padding: 10px;
+}
+pre:not([class]) {
+background-color: #f7f7f7;
+}
+code {
+font-family: Consolas, Monaco, 'Courier New', monospace;
+font-size: 85%;
+}
+p > code, li > code {
+padding: 2px 0px;
+}
+div.figure {
+text-align: center;
+}
+img {
+background-color: #FFFFFF;
+padding: 2px;
+border: 1px solid #DDDDDD;
+border-radius: 3px;
+border: 1px solid #CCCCCC;
+margin: 0 5px;
+}
+h1 {
+margin-top: 0;
+font-size: 35px;
+line-height: 40px;
+}
+h2 {
+border-bottom: 4px solid #f7f7f7;
+padding-top: 10px;
+padding-bottom: 2px;
+font-size: 145%;
+}
+h3 {
+border-bottom: 2px solid #f7f7f7;
+padding-top: 10px;
+font-size: 120%;
+}
+h4 {
+border-bottom: 1px solid #f7f7f7;
+margin-left: 8px;
+font-size: 105%;
+}
+h5, h6 {
+border-bottom: 1px solid #ccc;
+font-size: 105%;
+}
+a {
+color: #0033dd;
+text-decoration: none;
+}
+a:hover {
+color: #6666ff; }
+a:visited {
+color: #800080; }
+a:visited:hover {
+color: #BB00BB; }
+a[href^="http:"] {
+text-decoration: underline; }
+a[href^="https:"] {
+text-decoration: underline; }
+
+code > span.kw { color: #555; font-weight: bold; } 
+code > span.dt { color: #902000; } 
+code > span.dv { color: #40a070; } 
+code > span.bn { color: #d14; } 
+code > span.fl { color: #d14; } 
+code > span.ch { color: #d14; } 
+code > span.st { color: #d14; } 
+code > span.co { color: #888888; font-style: italic; } 
+code > span.ot { color: #007020; } 
+code > span.al { color: #ff0000; font-weight: bold; } 
+code > span.fu { color: #900; font-weight: bold; } 
+code > span.er { color: #a61717; background-color: #e3d2d2; } 
+</style>
+
+
+
+
+</head>
+
+<body>
+
+
+
+
+<h1 class="title toc-ignore">infectionIndex: Disease Infection Intensity
+and Progress Analysis Tools</h1>
+<h4 class="author">Carlos Augusto Dórea Bragança, Universidade Federal
+do Recôncavo da Bahia (UFRB)</h4>
+<h4 class="author">Malena Andrade Nogueira, Universidade Federal do
+Recôncavo da Bahia (UFRB)</h4>
+<h4 class="date">2026-11-05</h4>
+
+
+<div id="TOC">
+<ul>
+<li><a href="#overview" id="toc-overview">Overview</a></li>
+<li><a href="#experimental-data-structure" id="toc-experimental-data-structure">Experimental data
+structure</a></li>
+<li><a href="#disease-infection-intensity-indices" id="toc-disease-infection-intensity-indices">Disease infection intensity
+indices</a>
+<ul>
+<li><a href="#czermainski-index" id="toc-czermainski-index">Czermainski
+index</a></li>
+<li><a href="#mckinney-index" id="toc-mckinney-index">McKinney
+index</a></li>
+</ul></li>
+<li><a href="#longitudinal-gee-analysis" id="toc-longitudinal-gee-analysis">Longitudinal GEE analysis</a>
+<ul>
+<li><a href="#unifactorial-experiments" id="toc-unifactorial-experiments">Unifactorial experiments</a></li>
+<li><a href="#factorial-experiments" id="toc-factorial-experiments">Factorial experiments</a></li>
+<li><a href="#testing-temporal-interaction" id="toc-testing-temporal-interaction">Testing temporal
+interaction</a></li>
+</ul></li>
+<li><a href="#disease-progress-metrics" id="toc-disease-progress-metrics">Disease progress metrics</a>
+<ul>
+<li><a href="#audpc" id="toc-audpc">AUDPC</a></li>
+<li><a href="#audps" id="toc-audps">AUDPS</a></li>
+</ul></li>
+<li><a href="#outlier-assessment-and-sensitivity-analysis" id="toc-outlier-assessment-and-sensitivity-analysis">Outlier assessment
+and sensitivity analysis</a></li>
+<li><a href="#estimated-marginal-means-and-temporal-trends" id="toc-estimated-marginal-means-and-temporal-trends">Estimated marginal
+means and temporal trends</a></li>
+<li><a href="#model-based-predictions" id="toc-model-based-predictions">Model-based predictions</a></li>
+<li><a href="#graphical-visualization" id="toc-graphical-visualization">Graphical visualization</a></li>
+<li><a href="#complete-example" id="toc-complete-example">Complete
+example</a>
+<ul>
+<li><a href="#example-1-czermainski-index" id="toc-example-1-czermainski-index">Example 1 — Czermainski
+index</a></li>
+<li><a href="#example-2-mckinney-index" id="toc-example-2-mckinney-index">Example 2 — McKinney index</a></li>
+</ul></li>
+<li><a href="#reproducibility" id="toc-reproducibility">Reproducibility</a></li>
+<li><a href="#references" id="toc-references">References</a></li>
+<li><a href="#citation" id="toc-citation">Citation</a></li>
+</ul>
+</div>
+
+<div id="overview" class="section level1">
+<h1>Overview</h1>
+<p><code>infectionIndex</code> provides tools for the analysis of
+disease infection intensity and temporal disease progress in plant
+pathology experiments. The package combines disease intensity indices,
+longitudinal analysis using generalized estimating equations (GEE),
+disease progress metrics, outlier assessment, sensitivity analysis,
+estimated marginal means, temporal trends, and graphical
+visualization.</p>
+<p>The main workflow is implemented in <code>run_di_pipeline()</code>.
+The package also provides individual functions for disease intensity
+indices, GEE models, and graphical visualization.</p>
+</div>
+<div id="experimental-data-structure" class="section level1">
+<h1>Experimental data structure</h1>
+<p>The package is designed primarily around longitudinal disease
+assessment data. The example dataset is supplied as an Excel workbook in
+<code>inst/extdata</code> and can be accessed after installation using
+<code>system.file()</code>.</p>
+<p>A typical long-format dataset contains:</p>
+<ul>
+<li><code>block</code>: experimental block or replicate;</li>
+<li><code>trat</code>: treatment;</li>
+<li><code>time</code>: assessment time;</li>
+<li><code>class</code>: disease intensity class;</li>
+<li><code>freq</code>: frequency of observations in each class.</li>
+</ul>
+<p>The long format allows several disease classes to be represented for
+each experimental unit and assessment time.</p>
+</div>
+<div id="disease-infection-intensity-indices" class="section level1">
+<h1>Disease infection intensity indices</h1>
+<div id="czermainski-index" class="section level2">
+<h2>Czermainski index</h2>
+<p>The package implements the Czermainski disease infection intensity
+index as the principal index used by the main analytical workflow.</p>
+<p>For disease classes represented by frequencies <span class="math inline">\(F_0, F_1, \ldots, F_J\)</span>, the implementation
+calculates the class-dependent weights from the relative position of
+each class in the available scale and combines them with the cumulative
+class probabilities.</p>
+<p>The resulting angular quantity is transformed according to</p>
+<p><span class="math display">\[
+I = \sin^2(\omega).
+\]</span></p>
+<p>An important implementation feature is that the number of classes is
+determined from the frequency vector supplied to the function. Thus, the
+implementation is not hard-coded to a single disease assessment scale.
+This is a computational generalization of the calculation to the number
+of classes supplied by the user; it should not be interpreted as a claim
+that the original method proposed a different theoretical scale.</p>
+<p>The function <code>amaral_czermainski_I()</code> can also return the
+intermediate angular quantity when requested.</p>
+</div>
+<div id="mckinney-index" class="section level2">
+<h2>McKinney index</h2>
+<p><code>mckinney_I()</code> is included as an alternative or
+comparative disease intensity measure.</p>
+<p>The index is calculated from the frequencies and the corresponding
+disease scores:</p>
+<p><span class="math display">\[
+I_M = \frac{\sum_i F_i s_i}{n s_{\max}},
+\]</span></p>
+<p>where <span class="math inline">\(F_i\)</span> is the frequency in
+class <span class="math inline">\(i\)</span>, <span class="math inline">\(s_i\)</span> is its disease score, <span class="math inline">\(n\)</span> is the total number of observations,
+and <span class="math inline">\(s_{\max}\)</span> is the maximum
+score.</p>
+<p>The default scores are sequential class scores. Users can also
+provide an explicit vector of scores when the disease scale is not
+equally spaced.</p>
+</div>
+</div>
+<div id="longitudinal-gee-analysis" class="section level1">
+<h1>Longitudinal GEE analysis</h1>
+<p>The temporal analysis uses generalized estimating equations (GEE).
+The response supplied to the GEE is the angular transformation of the
+disease intensity index, <code>DI_ang</code>.</p>
+<p>The experimental unit is treated as the longitudinal cluster.
+Repeated observations from the same experimental unit are therefore
+represented within the same GEE cluster.</p>
+<p>The package supports the following working correlation
+structures:</p>
+<ul>
+<li>AR(1);</li>
+<li>exchangeable;</li>
+<li>independence;</li>
+<li>unstructured.</li>
+</ul>
+<div id="unifactorial-experiments" class="section level2">
+<h2>Unifactorial experiments</h2>
+<p>For a single treatment factor, the model without temporal interaction
+has the general form</p>
+<p><span class="math display">\[
+DI_{ang} \sim treatment + time.
+\]</span></p>
+<p>The model including temporal interaction is</p>
+<p><span class="math display">\[
+DI_{ang} \sim treatment * time.
+\]</span></p>
+<p>The latter expands to the treatment main effect, time, and the
+treatment-by-time interaction.</p>
+</div>
+<div id="factorial-experiments" class="section level2">
+<h2>Factorial experiments</h2>
+<p>For multiple treatment factors, the package constructs the factorial
+model using the <code>*</code> operator. For example, with factors
+<code>cultivar</code> and <code>produto</code>, the interaction model is
+represented by</p>
+<p><span class="math display">\[
+DI_{ang} \sim cultivar * produto * time.
+\]</span></p>
+<p>This includes the main effects, factorial interactions, temporal
+effects, and their corresponding interactions with time.</p>
+</div>
+<div id="testing-temporal-interaction" class="section level2">
+<h2>Testing temporal interaction</h2>
+<p>The package first attempts the standard model comparison. When this
+comparison is unavailable or fails, a multivariate Wald test is used to
+jointly evaluate the coefficients associated with interactions between
+the treatment factors and time.</p>
+<p>For a vector of interaction coefficients <span class="math inline">\(\boldsymbol{\beta}\)</span> and its estimated
+covariance matrix <span class="math inline">\(V\)</span>, the Wald
+statistic is</p>
+<p><span class="math display">\[
+W = \boldsymbol{\beta}^{T} V^{-1} \boldsymbol{\beta}.
+\]</span></p>
+<p>The statistic is evaluated against a chi-squared distribution with
+degrees of freedom corresponding to the number of tested
+coefficients.</p>
+<p>The implementation includes numerical safeguards. When coefficients
+or their covariance matrix are non-finite, when model dispersion is
+nearly zero, when the covariance matrix is singular, or when the
+calculated statistic is invalid, the procedure returns an undefined
+inference rather than forcing a potentially misleading result.</p>
+</div>
+</div>
+<div id="disease-progress-metrics" class="section level1">
+<h1>Disease progress metrics</h1>
+<div id="audpc" class="section level2">
+<h2>AUDPC</h2>
+<p>The area under the disease progress curve (AUDPC) is calculated using
+the trapezoidal rule:</p>
+<p><span class="math display">\[
+AUDPC = \sum_{i=1}^{n-1}
+\frac{y_i+y_{i+1}}{2}(t_{i+1}-t_i).
+\]</span></p>
+<p>This formulation incorporates the actual interval between consecutive
+assessments and therefore does not require equally spaced
+observations.</p>
+</div>
+<div id="audps" class="section level2">
+<h2>AUDPS</h2>
+<p>The package also implements the area under the disease progress
+stairs (AUDPS) following the approach of Simko and Piepho (2012). The
+implementation first calculates the trapezoidal area and then adds an
+endpoint correction based on the mean assessment interval:</p>
+<p><span class="math display">\[
+AUDPS = AUDPC +
+\frac{y_1+y_n}{2}\frac{D}{n-1},
+\]</span></p>
+<p>where <span class="math inline">\(D\)</span> is the elapsed time
+between the first and last assessments.</p>
+</div>
+</div>
+<div id="outlier-assessment-and-sensitivity-analysis" class="section level1">
+<h1>Outlier assessment and sensitivity analysis</h1>
+<p>The pipeline can identify experimental units flagged as potential
+outliers. The default option is to flag these units without
+automatically removing them from the principal analysis.</p>
+<p>A sensitivity analysis can alternatively be requested through the
+<code>outlier_action</code> argument. When removal is requested, the
+package refits the analysis after excluding the identified units and
+retains the results of both the complete and sensitivity analyses.</p>
+<p>The purpose of this procedure is to distinguish identification of an
+unusual experimental unit from an automatic decision to discard an
+observation.</p>
+</div>
+<div id="estimated-marginal-means-and-temporal-trends" class="section level1">
+<h1>Estimated marginal means and temporal trends</h1>
+<p>Estimated marginal means are calculated from the GEE model containing
+the temporal interactions.</p>
+<p>For each assessment time, the package estimates marginal means for
+the specified treatment structure. Pairwise comparisons are performed
+with Tukey adjustment.</p>
+<p>The package also estimates temporal trends using
+<code>emtrends()</code>. These estimates represent the fitted temporal
+slopes for the treatment combinations represented in the model. Pairwise
+comparisons among trends are likewise adjusted using Tukey’s method.</p>
+<p>Thus, the two analyses answer different questions:</p>
+<ul>
+<li>estimated marginal means compare disease intensity at a particular
+assessment time;</li>
+<li>temporal trends compare rates of change over the assessment
+period.</li>
+</ul>
+</div>
+<div id="model-based-predictions" class="section level1">
+<h1>Model-based predictions</h1>
+<p>The package generates predictions from the GEE model for the observed
+combinations of treatment factors and assessment times.</p>
+<p>Predictions are initially obtained on the angular scale and
+subsequently back-transformed to the original disease intensity scale
+using</p>
+<p><span class="math display">\[
+DI = \sin^2(\theta).
+\]</span></p>
+<p>Confidence limits are calculated on the angular scale and then
+transformed back to the disease intensity scale.</p>
+</div>
+<div id="graphical-visualization" class="section level1">
+<h1>Graphical visualization</h1>
+<p><code>plot_curves_by_trat()</code> provides a basic visualization of
+disease progress curves by treatment. The current implementation
+intentionally keeps this function simple; more extensive graphical
+options can be introduced in future versions without changing the core
+analytical workflow.</p>
+</div>
+<div id="complete-example" class="section level1">
+<h1>Complete example</h1>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="fu">library</span>(infectionIndex)</span>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" tabindex="-1"></a>example_file <span class="ot">&lt;-</span> <span class="fu">system.file</span>(</span>
+<span id="cb1-4"><a href="#cb1-4" tabindex="-1"></a>  <span class="st">&quot;extdata&quot;</span>,</span>
+<span id="cb1-5"><a href="#cb1-5" tabindex="-1"></a>  <span class="st">&quot;example_long_data.xlsx&quot;</span>,</span>
+<span id="cb1-6"><a href="#cb1-6" tabindex="-1"></a>  <span class="at">package =</span> <span class="st">&quot;infectionIndex&quot;</span></span>
+<span id="cb1-7"><a href="#cb1-7" tabindex="-1"></a>)</span>
+<span id="cb1-8"><a href="#cb1-8" tabindex="-1"></a></span>
+<span id="cb1-9"><a href="#cb1-9" tabindex="-1"></a><span class="cf">if</span> (<span class="sc">!</span><span class="fu">nzchar</span>(example_file)) {</span>
+<span id="cb1-10"><a href="#cb1-10" tabindex="-1"></a>  example_file <span class="ot">&lt;-</span> <span class="fu">file.path</span>(</span>
+<span id="cb1-11"><a href="#cb1-11" tabindex="-1"></a>    <span class="st">&quot;..&quot;</span>,</span>
+<span id="cb1-12"><a href="#cb1-12" tabindex="-1"></a>    <span class="st">&quot;inst&quot;</span>,</span>
+<span id="cb1-13"><a href="#cb1-13" tabindex="-1"></a>    <span class="st">&quot;extdata&quot;</span>,</span>
+<span id="cb1-14"><a href="#cb1-14" tabindex="-1"></a>    <span class="st">&quot;example_long_data.xlsx&quot;</span></span>
+<span id="cb1-15"><a href="#cb1-15" tabindex="-1"></a>  )</span>
+<span id="cb1-16"><a href="#cb1-16" tabindex="-1"></a>}</span>
+<span id="cb1-17"><a href="#cb1-17" tabindex="-1"></a></span>
+<span id="cb1-18"><a href="#cb1-18" tabindex="-1"></a>example_file <span class="ot">&lt;-</span> <span class="fu">normalizePath</span>(</span>
+<span id="cb1-19"><a href="#cb1-19" tabindex="-1"></a>  example_file,</span>
+<span id="cb1-20"><a href="#cb1-20" tabindex="-1"></a>  <span class="at">mustWork =</span> <span class="cn">TRUE</span></span>
+<span id="cb1-21"><a href="#cb1-21" tabindex="-1"></a>)</span>
+<span id="cb1-22"><a href="#cb1-22" tabindex="-1"></a></span>
+<span id="cb1-23"><a href="#cb1-23" tabindex="-1"></a>example_file</span></code></pre></div>
+<pre><code>## [1] &quot;C:\\Users\\cadbr\\AppData\\Local\\Temp\\RtmpkpFLsw\\Rinst2aa033ef205\\infectionIndex\\extdata\\example_long_data.xlsx&quot;</code></pre>
+<p>The complete workflow can then be executed directly from the
+installed package. The two examples below use the same example dataset
+but different disease intensity indices. Each analysis is stored in a
+separate object to make the correspondence between the index and the
+resulting outputs explicit.</p>
+<div id="example-1-czermainski-index" class="section level2">
+<h2>Example 1 — Czermainski index</h2>
+<p>The first complete analysis uses the Czermainski disease intensity
+index. The workflow includes longitudinal disease-intensity analysis,
+GEE models, correlation-structure comparison using QIC/QICC, interaction
+testing, model-based predictions, AUDPC/AUC calculation, outlier
+assessment, and graphical outputs.</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a>res_ex1 <span class="ot">&lt;-</span> <span class="fu">run_di_pipeline</span>(</span>
+<span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a>  <span class="at">excel_file =</span> example_file,</span>
+<span id="cb3-3"><a href="#cb3-3" tabindex="-1"></a>  <span class="at">index =</span> <span class="st">&quot;czermainski&quot;</span>,</span>
+<span id="cb3-4"><a href="#cb3-4" tabindex="-1"></a>  <span class="at">corstr =</span> <span class="st">&quot;ar1&quot;</span>,</span>
+<span id="cb3-5"><a href="#cb3-5" tabindex="-1"></a>  <span class="at">progress_metric =</span> <span class="st">&quot;audpc&quot;</span>,</span>
+<span id="cb3-6"><a href="#cb3-6" tabindex="-1"></a>  <span class="at">save_outputs =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb3-7"><a href="#cb3-7" tabindex="-1"></a>  <span class="at">outlier_action =</span> <span class="st">&quot;flag&quot;</span></span>
+<span id="cb3-8"><a href="#cb3-8" tabindex="-1"></a>)</span></code></pre></div>
+<pre><code>## anova() failed; using a manual Wald test for time interactions.</code></pre>
+<p>The principal results from the Czermainski analysis can be inspected
+through the <code>res_ex1$out</code> object:</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a><span class="fu">nrow</span>(res_ex1<span class="sc">$</span>out<span class="sc">$</span>auc<span class="sc">$</span>by_parcela)</span></code></pre></div>
+<pre><code>## [1] 30</code></pre>
+<div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a><span class="fu">nrow</span>(res_ex1<span class="sc">$</span>out<span class="sc">$</span>auc<span class="sc">$</span>summary)</span></code></pre></div>
+<pre><code>## [1] 5</code></pre>
+<div class="sourceCode" id="cb9"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" tabindex="-1"></a><span class="fu">nrow</span>(res_ex1<span class="sc">$</span>out<span class="sc">$</span>predictions)</span></code></pre></div>
+<pre><code>## [1] 20</code></pre>
+<div class="sourceCode" id="cb11"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" tabindex="-1"></a><span class="fu">nrow</span>(res_ex1<span class="sc">$</span>outliers<span class="sc">$</span>detected)</span></code></pre></div>
+<pre><code>## [1] 5</code></pre>
+<div class="sourceCode" id="cb13"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" tabindex="-1"></a>res_ex1<span class="sc">$</span>out<span class="sc">$</span>interaction_test</span></code></pre></div>
+<pre><code>##   test        term statistic df     p.value reason
+## 1 Wald interaction  27.21757  4 1.79636e-05   &lt;NA&gt;</code></pre>
+</div>
+<div id="example-2-mckinney-index" class="section level2">
+<h2>Example 2 — McKinney index</h2>
+<p>The second complete analysis uses the McKinney disease intensity
+index. It follows the same analytical workflow, including longitudinal
+disease-intensity analysis, GEE models, correlation-structure comparison
+using QIC/QICC, interaction testing, model-based predictions, AUDPC/AUC
+calculation, outlier assessment, and graphical outputs.</p>
+<p>The analysis is stored separately in <code>res_ex2</code>, so that
+its results are not confused with those obtained from the Czermainski
+analysis.</p>
+<div class="sourceCode" id="cb15"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" tabindex="-1"></a>res_ex2 <span class="ot">&lt;-</span> <span class="fu">run_di_pipeline</span>(</span>
+<span id="cb15-2"><a href="#cb15-2" tabindex="-1"></a>  <span class="at">excel_file =</span> example_file,</span>
+<span id="cb15-3"><a href="#cb15-3" tabindex="-1"></a>  <span class="at">index =</span> <span class="st">&quot;mckinney&quot;</span>,</span>
+<span id="cb15-4"><a href="#cb15-4" tabindex="-1"></a>  <span class="at">corstr =</span> <span class="st">&quot;independence&quot;</span>,</span>
+<span id="cb15-5"><a href="#cb15-5" tabindex="-1"></a>  <span class="at">progress_metric =</span> <span class="st">&quot;audpc&quot;</span>,</span>
+<span id="cb15-6"><a href="#cb15-6" tabindex="-1"></a>  <span class="at">save_outputs =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb15-7"><a href="#cb15-7" tabindex="-1"></a>  <span class="at">outlier_action =</span> <span class="st">&quot;flag&quot;</span></span>
+<span id="cb15-8"><a href="#cb15-8" tabindex="-1"></a>)</span></code></pre></div>
+<pre><code>## anova() failed; using a manual Wald test for time interactions.</code></pre>
+<p>The principal results from the McKinney analysis can be inspected
+through the <code>res_ex2$out</code> object:</p>
+<div class="sourceCode" id="cb17"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" tabindex="-1"></a><span class="fu">nrow</span>(res_ex2<span class="sc">$</span>out<span class="sc">$</span>auc<span class="sc">$</span>by_parcela)</span></code></pre></div>
+<pre><code>## [1] 30</code></pre>
+<div class="sourceCode" id="cb19"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" tabindex="-1"></a><span class="fu">nrow</span>(res_ex2<span class="sc">$</span>out<span class="sc">$</span>auc<span class="sc">$</span>summary)</span></code></pre></div>
+<pre><code>## [1] 5</code></pre>
+<div class="sourceCode" id="cb21"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" tabindex="-1"></a><span class="fu">nrow</span>(res_ex2<span class="sc">$</span>out<span class="sc">$</span>predictions)</span></code></pre></div>
+<pre><code>## [1] 20</code></pre>
+<div class="sourceCode" id="cb23"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" tabindex="-1"></a><span class="fu">nrow</span>(res_ex2<span class="sc">$</span>outliers<span class="sc">$</span>detected)</span></code></pre></div>
+<pre><code>## [1] 2</code></pre>
+<div class="sourceCode" id="cb25"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" tabindex="-1"></a>res_ex2<span class="sc">$</span>out<span class="sc">$</span>interaction_test</span></code></pre></div>
+<pre><code>##   test        term statistic df      p.value reason
+## 1 Wald interaction  36.30197  4 2.507943e-07   &lt;NA&gt;</code></pre>
+</div>
+</div>
+<div id="reproducibility" class="section level1">
+<h1>Reproducibility</h1>
+<p>The example data are distributed with the package so that the
+complete workflow can be reproduced after installation without relying
+on a local file path.</p>
+<p>The package returns both the principal analysis and, when applicable,
+the results of the sensitivity analysis. This structure allows users to
+inspect intermediate objects rather than treating the pipeline as a
+black-box calculation.</p>
+</div>
+<div id="references" class="section level1">
+<h1>References</h1>
+<p>Czermainski, A. B. C. (1999). Generalização de um índice de
+intensidade de infecção em experimentos de avaliação de doenças em
+plantas. <em>Pesquisa Agropecuária Brasileira</em>, 34(9),
+1545–1555.</p>
+<p>McKinney, H. H. (1923). Influence of soil temperature and moisture on
+infection of wheat seedlings by <em>Helminthosporium sativum</em>.
+<em>Journal of Agricultural Research</em>, 26, 195–217.</p>
+<p>Simko, I., &amp; Piepho, H.-P. (2012). The area under the disease
+progress stairs: Calculation, advantage, and application.
+<em>Phytopathology</em>, 102, 381–389. <a href="https://doi.org/10.1094/PHYTO-07-11-0216" class="uri">https://doi.org/10.1094/PHYTO-07-11-0216</a>.</p>
+</div>
+<div id="citation" class="section level1">
+<h1>Citation</h1>
+<p>To cite the software, use the citation information provided by the
+package. The citation metadata will be finalized before the first public
+release.</p>
+</div>
+
+
+
+<!-- code folding -->
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>
