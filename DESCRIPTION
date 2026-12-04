@@ -1,7 +1,7 @@
 Package: infectionIndex
 Type: Package
 Title: Disease Infection Intensity and Progress Analysis Tools
-Version: 0.1.0
+Version: 0.1.1
 Authors@R: c(person("Carlos Augusto", "Dórea Bragança", email =
         "cbraganca@ufrb.edu.br", role = c("aut", "cre"), comment =
         "Universidade Federal do Recôncavo da Bahia (UFRB)"),
@@ -20,13 +20,12 @@ Description: Analyzes plant disease intensity and its progression over
         graphical visualization.
 Depends: R (>= 4.1)
 Imports: readxl, dplyr, tidyr, tidyselect, ggplot2, geepack, emmeans,
-        readr, stats, utils
+        readr, stringi, stats, utils
 Suggests: testthat (>= 3.0.0), openxlsx, knitr, rmarkdown
 License: GPL-3
 Encoding: UTF-8
 VignetteBuilder: knitr
 NeedsCompilation: no
-Packaged: 2026-11-06 01:50:59 UTC; cadbr
 Author: Carlos Augusto Dórea Bragança [aut, cre] (Universidade Federal do
     Recôncavo da Bahia (UFRB)),
   Malena Andrade Nogueira [aut] (Universidade Federal do Recôncavo da
@@ -34,5 +33,6 @@ Author: Carlos Augusto Dórea Bragança [aut, cre] (Universidade Federal do
 Maintainer: Carlos Augusto Dórea Bragança <cbraganca@ufrb.edu.br>
 Config/roxygen2/version: 8.1.1
 RoxygenNote: 8.1.1
+Packaged: 2026-11-30 13:24:41 UTC; cadbr
 Repository: CRAN
-Date/Publication: 2026-11-28 15:00:13 UTC
+Date/Publication: 2026-12-04 16:30:10 UTC

@@ -1,6 +1,6 @@
-ba7ebbf74f28bcb9870224d1883f73f2 *DESCRIPTION
+4e26ecfcaa1cca32c8a177cbb56833cf *DESCRIPTION
 2c030a2ffbaa1d0912aff0edf6734793 *NAMESPACE
-746211501d2e903555385d38df936b30 *NEWS.md
+8b168c64988e81aa43c8312c2b9489be *NEWS.md
 d41d8cd98f00b204e9800998ecf8427e *R/gee_contrasts_plot.R
 34271d7bad6e007d0337abe4eee4e2df *R/gee_di.R
 d6cbe174538ee195f1ac5afacad470df *R/globals.R
@@ -8,7 +8,7 @@ d6cbe174538ee195f1ac5afacad470df *R/globals.R
 4e902e7cc7abeab66f3d010514b3731e *R/helpers_di.R
 693e23706eeadf898615c58279c40efb *R/helpers_factors.R
 015a795a4ac866adbc7221ab15541a67 *R/helpers_gee.R
-b6644c962f7aab3f38ff764fe30f0f78 *R/helpers_io_long.R
+783e531af81094755607d8c10db66fcc *R/helpers_io_long.R
 bbdba07b0c6f7e35d119431798cafdc2 *R/helpers_outliers.R
 b8fa419b6faf3c766a80e9b616a2517e *R/helpers_plots.R
 5c74e59248914b1e6dd68602578befab *R/helpers_predictions.R
@@ -22,7 +22,7 @@ bd6b10e6aec985958fa316c948b87e13 *README.md
 5502aea885381641d36ae30e1efbeb07 *build/vignette.rds
 7d20e71881a445030c3fdbd131cb6308 *inst/doc/infectionIndex-introduction.R
 da7ba07ba2cc6912bd14e16cf8098927 *inst/doc/infectionIndex-introduction.Rmd
-df7ba0ecf25badbe0434a80d0c541217 *inst/doc/infectionIndex-introduction.html
+0e1c8f779dc71e24259fe237ef668dff *inst/doc/infectionIndex-introduction.html
 2025900ee66fd06cf46d232fcc0583f7 *inst/extdata/example_long.csv
 d972eb78b4c5b93f0a8828a94d65b712 *inst/extdata/example_long_data.xlsx
 3324ccfdfe0b2972436d0711877e84d8 *man/amaral_czermainski_I.Rd
@@ -41,7 +41,7 @@ f4d6edc58ce9b9b30af3337da5278695 *tests/testthat/test-factors.R
 b6d46ae788dad46648351b278279cc50 *tests/testthat/test-gee-cluster.R
 0649f11be2c951a3810c253a403420d6 *tests/testthat/test-gee-di.R
 9daf5bfedef541865495d60b6058bd4a *tests/testthat/test-index-selection.R
-f475e985e4a35ab6fe95c6b93b1a9362 *tests/testthat/test-io-long.R
+3d0a1325092e1ac3fea1924ee36ced68 *tests/testthat/test-io-long.R
 b45aeb63d64d2392644f406a047fc377 *tests/testthat/test-mckinney.R
 9bee2a3a127a1994a522fbcc60eab83a *tests/testthat/test-outliers.R
 d2f54b9499b37cef5244e5b9bd786c07 *tests/testthat/test-pipeline-output-policy.R

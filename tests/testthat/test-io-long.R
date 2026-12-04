@@ -510,3 +510,31 @@ test_that("WIDE import supports multiple treatment factors", {
   expect_equal(levels(res$cultivar), c("c1", "c2"))
   expect_equal(levels(res$produto), c("p1", "p2"))
 })
+
+test_that("Column-name normalization is platform independent", {
+  expect_identical(
+    norm_txt(c(" Frequ\u00eancia ", "AVALIA\u00c7\u00c3O",
+               "Bloco", "Tratamento")),
+    c("frequencia", "avaliacao", "bloco", "tratamento")
+  )
+
+  expect_identical(
+    norm_txt(c("caf\u00e9", "cafe\u0301")),
+    c("cafe", "cafe")
+  )
+
+  expect_identical(
+    norm_txt(c(NA_character_, "", "  ", "TIME")),
+    c(NA_character_, "", "", "time")
+  )
+
+  expect_identical(norm_txt(character(0)), character(0))
+
+  d <- data.frame(x = 1)
+  names(d) <- "Frequ\u00eancia"
+
+  expect_identical(
+    pick_col(d, "frequencia"),
+    "Frequ\u00eancia"
+  )
+})

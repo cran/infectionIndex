@@ -1,3 +1,13 @@
+# infectionIndex 0.1.1
+
+## Bug fixes
+
+- Fixed platform-dependent normalization of accented
+  column names, particularly on macOS.
+- Replaced system-dependent ASCII transliteration with
+  Unicode transliteration using stringi.
+- Added regression tests for column-name normalization.
+
 # infectionIndex 0.1.0
 
 ## First stable release

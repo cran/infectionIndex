@@ -2,8 +2,8 @@
 #' @keywords internal
 norm_txt <- function(x) {
   x <- trimws(as.character(x))
-  x <- iconv(x, from = "", to = "ASCII//TRANSLIT")
-  tolower(x)
+  x <- stringi::stri_trans_general(x, "Latin-ASCII")
+  stringi::stri_trans_tolower(x, locale = "en")
 }
 
 parse_num <- function(x) {
